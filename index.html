@@ -461,7 +461,7 @@
 
         </section>
 
-        <!-- CREATIVE CORNER -->
+        <!-- CREATIVE CORNER & JAVASCRIPT PRACTICE -->
         <section class="creative-section">
 
             <div class="creative-content">
@@ -479,9 +479,15 @@
                     everything I love making.
                 </p>
 
-                <a href="creative.html" class="btn-primary">
-                    Visit my creative space ✧
-                </a>
+                <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center;">
+                    <a href="creative.html" class="btn-primary">
+                        Visit my creative space ✧
+                    </a>
+
+                    <a href="simulasi-tabungan.html" class="btn-secondary">
+                        💰 Praktik JS: Simulasi Tabungan
+                    </a>
+                </div>
 
             </div>
 
@@ -532,6 +538,7 @@
             <a href="memories.html">Memories</a>
             <a href="diary.html">Diary</a>
             <a href="study-hub.html">Study Hub</a>
+            <a href="simulasi-tabungan.html">Simulasi Tabungan</a>
             <a href="guestbook.html">Guestbook</a>
         </div>
 
@@ -695,7 +702,6 @@
         // ============================================================
         // 2. PRE-RENDERED SUMMER BEACH SPRITES (Sand Tile, Starfish, Shells, Pearls)
         // ============================================================
-        // A. Tile Tekstur Pasir Pantai Realistis (60 FPS super ringan)
         function createSandPattern(dark) {
             const pCanvas = document.createElement("canvas");
             pCanvas.width = 160;
@@ -705,7 +711,6 @@
             pCtx.fillStyle = dark ? "#5c4d40" : "#dccab7";
             pCtx.fillRect(0, 0, 160, 160);
 
-            // Riak pasir lembut
             pCtx.strokeStyle = dark ? "rgba(74, 60, 49, 0.38)" : "rgba(198, 178, 158, 0.42)";
             pCtx.lineWidth = 2.5;
             for (let y = 12; y < 160; y += 26) {
@@ -715,7 +720,6 @@
                 pCtx.stroke();
             }
 
-            // Butiran mineral pasir halus
             for (let i = 0; i < 650; i++) {
                 const gx = Math.random() * 160;
                 const gy = Math.random() * 160;
@@ -730,7 +734,6 @@
         const lightSandPattern = createSandPattern(false);
         const darkSandPattern = createSandPattern(true);
 
-        // B. Sprite Bintang Laut Krem Berbintik (Knobby Starfish seperti foto)
         const starfishSprite = (function () {
             const sCanvas = document.createElement("canvas");
             sCanvas.width = 120;
@@ -749,7 +752,6 @@
             grad.addColorStop(1, "#cfc2a3");
             c.fillStyle = grad;
 
-            // 5 lengan bintang laut dengan lekuk lembut alami
             c.beginPath();
             const arms = 5;
             for (let i = 0; i < arms; i++) {
@@ -780,14 +782,12 @@
             c.closePath();
             c.fill();
 
-            // Bintik-bintik menonjol khas knobby starfish
             c.shadowColor = "rgba(95, 80, 60, 0.25)";
             c.shadowBlur = 2;
             c.shadowOffsetX = 1;
             c.shadowOffsetY = 1;
             c.fillStyle = "#fffdf7";
 
-            // Bintik pusat
             c.beginPath();
             c.arc(0, 0, 3.2, 0, Math.PI * 2);
             c.fill();
@@ -804,9 +804,7 @@
             return sCanvas;
         })();
 
-        // C. 4 Variasi Sprite Kerang Realistis (Scallop Putih, Spiral Conch, Spiky Murex, Spotted Clam)
         const shellSprites = [
-            // 0: White Ribbed Scallop Shell (Kerang Kipas Putih seperti di tengah kanan foto)
             (function () {
                 const sc = document.createElement("canvas");
                 sc.width = 64; sc.height = 64;
@@ -842,7 +840,6 @@
                 return sc;
             })(),
 
-            // 1: Striped Spiral Conch (Kerang Ulir Runcing)
             (function () {
                 const sc = document.createElement("canvas");
                 sc.width = 68; sc.height = 68;
@@ -879,7 +876,6 @@
                 return sc;
             })(),
 
-            // 2: Spiky Murex Shell (Kerang Duri seperti pojok kiri bawah foto)
             (function () {
                 const sc = document.createElement("canvas");
                 sc.width = 74; sc.height = 68;
@@ -889,7 +885,6 @@
                 c.shadowBlur = 6; c.shadowOffsetX = 2; c.shadowOffsetY = 3;
 
                 c.fillStyle = "#ebe3d5";
-                // Ekor panjang
                 c.beginPath();
                 c.moveTo(4, -2);
                 c.lineTo(30, -3);
@@ -898,7 +893,6 @@
                 c.closePath();
                 c.fill();
 
-                // Duri-duri lembut
                 const spikes = [[-12, -18], [-4, -20], [4, -17], [-12, 18], [-3, 19], [5, 16]];
                 spikes.forEach(([sx, sy]) => {
                     c.beginPath();
@@ -909,7 +903,6 @@
                     c.fill();
                 });
 
-                // Badan bulat bergaris
                 const grad = c.createRadialGradient(-6, -3, 2, -4, 0, 16);
                 grad.addColorStop(0, "#fffdf9");
                 grad.addColorStop(0.7, "#dfd4c3");
@@ -921,7 +914,6 @@
                 return sc;
             })(),
 
-            // 3: Mottled White & Charcoal Clam (Kerang Putih Motif Bercak Gelap seperti tengah foto)
             (function () {
                 const sc = document.createElement("canvas");
                 sc.width = 68; sc.height = 64;
@@ -940,7 +932,6 @@
                 c.ellipse(0, 0, 22, 14, -0.15, 0, Math.PI * 2);
                 c.fill();
 
-                // Bercak alami di sisi kerang
                 c.shadowColor = "transparent";
                 c.fillStyle = "rgba(78, 72, 68, 0.55)";
                 c.beginPath();
@@ -952,7 +943,6 @@
             })()
         ];
 
-        // D. Sprite Mutiara Berkilau (Lustrous Pearl Sprite)
         const pearlSprite = (function () {
             const pc = document.createElement("canvas");
             pc.width = 32; pc.height = 32;
@@ -975,7 +965,6 @@
             c.arc(0, 0, 9.5, 0, Math.PI * 2);
             c.fill();
 
-            // Kilau pantulan cahaya mutiara
             c.shadowColor = "transparent";
             c.fillStyle = "rgba(255, 255, 255, 0.95)";
             c.beginPath();
@@ -1055,7 +1044,6 @@
         const pointer = { x: -9999, y: -9999, prevX: -9999, prevY: -9999, vx: 0, vy: 0, active: false };
         let lastRippleTime = 0;
 
-        // Fungsi batas garis ombak diagonal untuk Summer (pojok kiri atas menyapu ke tengah)
         function getDiagonalWaveY(x, t) {
             const baseDiagonal = height * 0.74 - x * (height / (width * 0.88));
             const waveCurve = Math.sin(x * 0.015 + t * 1.4) * 14 + Math.cos(x * 0.032 - t) * 6;
@@ -1088,7 +1076,6 @@
                     if (ripples.length < 30) ripples.push({ x, y, r: 5, alpha: 0.65 });
                 } else if (currentSeason === "summer") {
                     const shoreY = getDiagonalWaveY(x, time);
-                    // Jika kursor menyentuh area ombak laut atau pasir basah dekat ombak, buat riak air
                     if (y < shoreY + 45 && ripples.length < 30) {
                         ripples.push({ x, y, r: 5, alpha: 0.75 });
                     }
@@ -1150,7 +1137,6 @@
         let sparkles = [];
 
         function initWorldEntities() {
-            // 1. SPRING: Kebun Tulip Pink & Putih
             tulipField = [];
             const rows = width < 600 ? 8 : 11;
             const cols = width < 600 ? 11 : 20;
@@ -1193,7 +1179,6 @@
                 color: Math.random() > 0.45 ? "rgba(245, 194, 209, 0.85)" : "rgba(255, 253, 249, 0.9)"
             }));
 
-            // 2. SUMMER: Kerang, Bintang Laut, & Mutiara di Tepi Ombak Diagonal
             summerItems = [];
             const shellCount = width < 600 ? 14 : 24;
             for (let i = 0; i < shellCount; i++) {
@@ -1202,7 +1187,7 @@
                 const sy = minShoreY + Math.random() * Math.max(60, height - minShoreY - 30);
                 const isStarfish = i < (width < 600 ? 3 : 4);
                 const scale = isStarfish
-                    ? (i === 0 ? 1.15 : 0.48 + Math.random() * 0.25) // 1 bintang laut besar + beberapa kecil seperti foto
+                    ? (i === 0 ? 1.15 : 0.48 + Math.random() * 0.25)
                     : (0.72 + Math.random() * 0.42);
 
                 summerItems.push({
@@ -1220,7 +1205,6 @@
                 });
             }
 
-            // Taburan mutiara (baik butiran besar tersebar maupun kelompok mutiara kecil dekat buih ombak)
             summerPearls = [];
             const singlePearls = width < 600 ? 22 : 36;
             for (let i = 0; i < singlePearls; i++) {
@@ -1237,7 +1221,6 @@
                     scale: 0.45 + Math.random() * 0.45
                 });
             }
-            // 2 kelompok mutiara kecil manis di pinggir ombak (seperti di foto)
             const clusterCenters = [
                 { cx: width * 0.46, cy: height * 0.38 },
                 { cx: width * 0.62, cy: height * 0.24 }
@@ -1258,7 +1241,6 @@
                 }
             });
 
-            // Titik-titik buih renda di tepi ombak
             seaFoamBubbles = Array.from({ length: 75 }, () => ({
                 xRatio: Math.random() * 0.92,
                 offsetY: (Math.random() - 0.5) * 28,
@@ -1266,7 +1248,6 @@
                 alpha: 0.45 + Math.random() * 0.45
             }));
 
-            // 3. AUTUMN
             const leafCount = width < 600 ? 210 : 380;
             mapleLeaves = Array.from({ length: leafCount }, () => {
                 const bx = Math.random() * width;
@@ -1294,7 +1275,6 @@
                 spriteIdx: Math.floor(Math.random() * mapleSprites.length)
             }));
 
-            // 4. RAINY
             raindrops = Array.from({ length: width < 600 ? 35 : 65 }, () => ({
                 x: Math.random() * width,
                 y: Math.random() * height,
@@ -1318,7 +1298,6 @@
                 style: koiStyles[i % koiStyles.length]
             }));
 
-            // 5. WINTER
             snowflakes = Array.from({ length: width < 600 ? 40 : 75 }, () => ({
                 x: Math.random() * width,
                 y: Math.random() * height,
@@ -1391,9 +1370,6 @@
             time += 0.025;
             const isDark = document.body.classList.contains("dark-mode");
 
-            // ==========================================================
-            // 1. SPRING: HAMPARAN KEBUN TULIP PINK & PUTIH REALISTIS 🌷
-            // ==========================================================
             if (currentSeason === "spring") {
                 const bgGrad = ctx.createLinearGradient(0, 0, 0, height);
                 bgGrad.addColorStop(0, isDark ? "#232e25" : "#eef5ea");
@@ -1513,15 +1489,10 @@
                 }
             }
 
-            // ==========================================================
-            // 2. SUMMER: PEARL & SEASHELL SHORE (OMBAK DIAGONAL & MUTIARA) ☀️
-            // ==========================================================
             else if (currentSeason === "summer") {
-                // 1. Hamparan Pasir Pantai Bertekstur Alami
                 ctx.fillStyle = isDark ? darkSandPattern : lightSandPattern;
                 ctx.fillRect(0, 0, width, height);
 
-                // 2. Area Pasir Basah (Wet Sand Rim) di bawah garis ombak
                 ctx.fillStyle = isDark ? "rgba(44, 34, 26, 0.35)" : "rgba(176, 152, 130, 0.34)";
                 ctx.beginPath();
                 ctx.moveTo(0, 0);
@@ -1532,7 +1503,6 @@
                 ctx.closePath();
                 ctx.fill();
 
-                // 3. Ombak Laut Biru Pastel Diagonal dari Kiri Atas
                 const seaGrad = ctx.createLinearGradient(0, 0, width * 0.55, height * 0.55);
                 if (isDark) {
                     seaGrad.addColorStop(0, "rgba(38, 72, 108, 0.92)");
@@ -1554,7 +1524,6 @@
                 ctx.closePath();
                 ctx.fill();
 
-                // 4. Buih Ombak Putih Berenda (Lacy White Seafoam)
                 ctx.strokeStyle = "rgba(255, 255, 255, 0.94)";
                 ctx.lineWidth = 7;
                 ctx.lineCap = "round";
@@ -1566,7 +1535,6 @@
                 }
                 ctx.stroke();
 
-                // Buih kedua lebih tipis di dalam laut
                 ctx.strokeStyle = "rgba(255, 255, 255, 0.55)";
                 ctx.lineWidth = 3;
                 ctx.beginPath();
@@ -1577,7 +1545,6 @@
                 }
                 ctx.stroke();
 
-                // Gelembung buih renda organik di sepanjang tepi ombak
                 for (let i = 0; i < seaFoamBubbles.length; i++) {
                     const b = seaFoamBubbles[i];
                     const bx = b.xRatio * width;
@@ -1590,7 +1557,6 @@
                     ctx.fill();
                 }
 
-                // 5. Bintang Laut & Aneka Kerang Realistis (Interaktif ringan saat tersentuh)
                 const itemRadiusSq = 110 * 110;
                 for (let i = 0; i < summerItems.length; i++) {
                     const it = summerItems[i];
@@ -1629,7 +1595,6 @@
                     ctx.restore();
                 }
 
-                // 6. Taburan Mutiara Berkilau (Menggelinding halus saat disentuh kursor)
                 const pearlRadiusSq = 100 * 100;
                 for (let i = 0; i < summerPearls.length; i++) {
                     const pr = summerPearls[i];
@@ -1654,7 +1619,6 @@
                     ctx.drawImage(pearlSprite, pr.x - pSize * 0.5, pr.y - pSize * 0.5, pSize, pSize);
                 }
 
-                // 7. Riak Air Bening di area ombak
                 for (let i = ripples.length - 1; i >= 0; i--) {
                     const rp = ripples[i];
                     rp.r += 1.6;
@@ -1671,9 +1635,6 @@
                 }
             }
 
-            // ==========================================================
-            // 3. AUTUMN (Soft & Rimbun Maple Leaves)
-            // ==========================================================
             else if (currentSeason === "autumn") {
                 ctx.fillStyle = isDark ? "rgba(52, 38, 30, 0.75)" : "rgba(252, 236, 217, 0.85)";
                 ctx.fillRect(0, 0, width, height);
@@ -1730,9 +1691,6 @@
                 }
             }
 
-            // ==========================================================
-            // 4. RAINY (Soft Misty Koi Pond)
-            // ==========================================================
             else if (currentSeason === "rainy") {
                 ctx.fillStyle = isDark ? "rgba(32, 54, 64, 0.82)" : "rgba(196, 230, 237, 0.84)";
                 ctx.fillRect(0, 0, width, height);
@@ -1805,9 +1763,6 @@
                 }
             }
 
-            // ==========================================================
-            // 5. WINTER (Soft Snow Field)
-            // ==========================================================
             else if (currentSeason === "winter") {
                 ctx.fillStyle = isDark ? "rgba(58, 70, 88, 0.82)" : "rgba(234, 242, 252, 0.9)";
                 ctx.fillRect(0, 0, width, height);
