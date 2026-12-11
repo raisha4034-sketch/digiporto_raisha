@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulasi Inflasi & Daya Beli Buku 📉 | Little Universe</title>
+
+    <!-- CSS Global Little Universe -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-page: #fdf6f8;
+            --card-bg: #ffffff;
+            --primary: #9e4762;
+            --primary-dark: #6d293f;
+            --primary-soft: #fae1e8;
+            --accent-sage: #d8f3dc;
+            --accent-yellow: #fdf0c9;
+            --border-soft: #e5a9bc;
+            --text-main: #2d1b22;
+            --text-muted: #694954;
+        }
+
+        body.dark-mode {
+            --bg-page: #1e1519;
+            --card-bg: #2b1e24;
+            --primary: #f2a6be;
+            --primary-dark: #f9cbd9;
+            --primary-soft: #422b35;
+            --accent-sage: #243d30;
+            --accent-yellow: #3b331e;
+            --border-soft: #8c4f63;
+            --text-main: #fcf2f5;
+            --text-muted: #d9b6c1;
+        }
+
+        body {
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            font-family: 'DM Sans', sans-serif;
+            margin: 0;
+            padding-bottom: 70px;
+        }
+
+        .inflation-wrapper {
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: 28px 18px;
+        }
+
+        .hero-banner {
+            background-color: var(--card-bg);
+            border: 2.5px solid var(--primary);
+            border-radius: 24px;
+            padding: 24px 26px;
+            box-shadow: 0 6px 0 var(--primary-soft);
+            margin-bottom: 24px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background-color: var(--primary);
+            color: #ffffff;
+            font-size: 11.5px;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-bottom: 8px;
+            letter-spacing: 0.4px;
+        }
+
+        body.dark-mode .hero-tag {
+            color: #26141b;
+        }
+
+        .hero-banner h1 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary);
+            font-size: 28px;
+            margin: 0 0 6px;
+        }
+
+        .hero-banner p {
+            margin: 0;
+            color: var(--text-muted);
+            font-size: 14.5px;
+            max-width: 640px;
+            line-height: 1.5;
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.15fr;
+            gap: 22px;
+            margin-bottom: 24px;
+        }
+
+        @media (max-width: 840px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .box-card {
+            background-color: var(--card-bg);
+            border: 2.5px solid var(--border-soft);
+            border-radius: 22px;
+            padding: 22px;
+            box-shadow: 0 5px 0 var(--primary-soft);
+        }
+
+        .box-card h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            color: var(--primary);
+            margin: 0 0 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .input-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        @media (max-width: 500px) {
+            .input-grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .input-group {
+            margin-bottom: 13px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: var(--text-main);
+        }
+
+        .input-group input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 10px 13px;
+            border-radius: 13px;
+            border: 2px solid var(--border-soft);
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 14.5px;
+            font-weight: 600;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .btn-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .btn-primary-sim {
+            flex: 1;
+            background-color: var(--primary);
+            color: #ffffff;
+            border: 2px solid var(--primary-dark);
+            border-radius: 14px;
+            padding: 12px 18px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 0 var(--primary-dark);
+            transition: transform 0.1s;
+        }
+
+        body.dark-mode .btn-primary-sim {
+            color: #26141b;
+        }
+
+        .btn-primary-sim:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 var(--primary-dark);
+        }
+
+        .btn-reset-sim {
+            background-color: var(--card-bg);
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            border-radius: 14px;
+            padding: 11px 15px;
+            font-family: inherit;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Kartu Ringkasan Daya Beli */
+        .summary-highlight {
+            background-color: var(--primary-soft);
+            border: 2.5px solid var(--primary);
+            border-radius: 18px;
+            padding: 18px;
+            margin-bottom: 14px;
+        }
+
+        .summary-highlight span {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .summary-highlight strong {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            color: var(--primary);
+            display: block;
+        }
+
+        .mini-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        @media (max-width: 520px) {
+            .mini-stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .mini-stat {
+            border-radius: 14px;
+            padding: 11px 12px;
+            border: 2px solid var(--border-soft);
+            background-color: var(--bg-page);
+        }
+
+        .mini-stat small {
+            display: block;
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 3px;
+        }
+
+        .mini-stat b {
+            font-size: 14.5px;
+            color: var(--text-main);
+        }
+
+        .insight-box {
+            margin-top: 14px;
+            background-color: var(--accent-yellow);
+            border: 1.5px solid var(--border-soft);
+            border-radius: 13px;
+            padding: 11px 14px;
+            font-size: 13px;
+            font-weight: 600;
+            line-height: 1.55;
+        }
+
+        /* Tabel Perkembangan Harga & Daya Beli */
+        .table-header-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .table-scroll-area {
+            max-height: 450px;
+            overflow-y: auto;
+            border: 2px solid var(--border-soft);
+            border-radius: 16px;
+        }
+
+        table.inflation-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        table.inflation-table thead {
+            position: sticky;
+            top: 0;
+            background-color: var(--primary);
+            color: #ffffff;
+            z-index: 2;
+        }
+
+        body.dark-mode table.inflation-table thead {
+            color: #26141b;
+        }
+
+        table.inflation-table th,
+        table.inflation-table td {
+            padding: 12px 14px;
+            border-bottom: 1.5px solid var(--primary-soft);
+        }
+
+        table.inflation-table tbody tr:nth-child(even) {
+            background-color: var(--bg-page);
+        }
+
+        .badge-year {
+            display: inline-block;
+            background-color: var(--primary-soft);
+            color: var(--text-main);
+            padding: 3px 10px;
+            border-radius: 9px;
+            font-weight: 700;
+            font-size: 12.5px;
+        }
+
+        .book-icons-cell {
+            font-size: 15px;
+            letter-spacing: 1px;
+        }
+
+        .status-pill {
+            display: inline-block;
+            padding: 3px 9px;
+            border-radius: 9px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .status-stable {
+            background-color: var(--accent-sage);
+            color: var(--text-main);
+        }
+
+        .status-drop {
+            background-color: var(--primary-soft);
+            color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR LITTLE UNIVERSE -->
+    <header class="navbar">
+        <a href="index.html" class="logo">little universe <span>✿</span></a>
+        <nav class="nav-links" id="navLinks">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="memories.html">Memories</a>
+            <a href="diary.html">Diary</a>
+            <a href="favorites.html">Favorites</a>
+            <a href="creative.html">Creative</a>
+            <a href="campus.html">Campus Life</a>
+            <a href="bukti-belajar.html" class="active">Bukti Belajar</a>
+            <a href="planner.html">Planner</a>
+            <a href="study-hub.html">Study Hub</a>
+            <a href="guestbook.html">Guestbook</a>
+            <a href="surprise.html">Surprises</a>
+        </nav>
+        <div class="nav-actions">
+            <button id="themeToggle" aria-label="Toggle dark mode"><i class="fa-regular fa-moon"></i></button>
+            <button class="menu-toggle" id="menuToggle" aria-label="Open navigation"><i class="fa-solid fa-bars"></i></button>
+        </div>
+    </header>
+
+    <main class="inflation-wrapper">
+
+        <!-- HERO BANNER -->
+        <section class="hero-banner">
+            <div>
+                <span class="hero-tag">EKONOMI &amp; JAVASCRIPT LOOPING</span>
+                <h1>Simulasi Inflasi &amp; Daya Beli Buku 📚📉</h1>
+                <p>Analisis bagaimana inflasi tahunan memengaruhi kenaikan harga buku kuliah dan menurunkan daya beli uang tetap dari tahun 2025 hingga tahun ke-<em>n</em>.</p>
+            </div>
+            <a href="index.html" class="btn-reset-sim">
+                <i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda
+            </a>
+        </section>
+
+        <!-- GRID INPUT & RINGKASAN ANALISIS -->
+        <div class="main-grid">
+
+            <!-- KARTU INPUT PARAMETER EKONOMI -->
+            <section class="box-card">
+                <h2><span>🧮</span> Parameter Simulasi Ekonomi</h2>
+
+                <div class="input-grid-2">
+                    <div class="input-group">
+                        <label for="uangDimilikiInput">Anggaran / Uang Dimiliki (Rp)</label>
+                        <input type="number" id="uangDimilikiInput" value="100000" min="0" step="1000">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="hargaAwalBukuInput">Harga Awal Buku 2025 (Rp)</label>
+                        <input type="number" id="hargaAwalBukuInput" value="13250" min="1" step="250">
+                    </div>
+                </div>
+
+                <div class="input-grid-2">
+                    <div class="input-group">
+                        <label for="inflasiInput">Tingkat Inflasi / Tahun (%)</label>
+                        <input type="number" id="inflasiInput" value="5" min="0" max="100" step="0.1">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="jumlahTahunInput">Durasi Simulasi (Tahun ke-n)</label>
+                        <input type="number" id="jumlahTahunInput" value="10" min="1" max="50">
+                    </div>
+                </div>
+
+                <div class="btn-row">
+                    <button type="button" class="btn-primary-sim" id="hitungInflasiBtn">
+                        <i class="fa-solid fa-chart-line"></i> Hitung Proyeksi Inflasi
+                    </button>
+                    <button type="button" class="btn-reset-sim" id="resetSoalBtn">
+                        <i class="fa-solid fa-rotate-left"></i> Soal Default (Rp13.250 | 5%)
+                    </button>
+                </div>
+            </section>
+
+            <!-- KARTU ANALISIS DAYA BELI -->
+            <section class="box-card">
+                <h2><span>📊</span> Analisis Perubahan Daya Beli</h2>
+
+                <div class="summary-highlight">
+                    <span id="headlineRangeLabel">Perubahan Daya Beli (Tahun 2025 → 2035):</span>
+                    <strong id="headlineDayaBeliText">7 Buku → 4 Buku (-3 Buku)</strong>
+                </div>
+
+                <div class="mini-stats-grid">
+                    <div class="mini-stat">
+                        <small>Harga Buku 2025</small>
+                        <b id="statHargaAwal">Rp13.250</b>
+                    </div>
+                    <div class="mini-stat">
+                        <small id="labelHargaAkhir">Harga Tahun 2035</small>
+                        <b id="statHargaAkhir">Rp21.583</b>
+                    </div>
+                    <div class="mini-stat">
+                        <small>Kenaikan Harga</small>
+                        <b id="statPersenNaik">+62,9%</b>
+                    </div>
+                </div>
+
+                <div class="insight-box" id="economicInsightText">
+                    💡 Pada tahun <strong>2025</strong>, uang <strong>Rp100.000</strong> dapat membeli <strong>7 buku</strong>. Akibat inflasi <strong>5%/tahun</strong>, pada tahun <strong>2035</strong> harga buku naik menjadi <strong>Rp21.583</strong> sehingga daya beli turun menjadi <strong>4 buku</strong>.
+                </div>
+            </section>
+
+        </div>
+
+        <!-- TABEL PERKEMBANGAN HARGA & DAYA BELI TIAP TAHUN -->
+        <section class="box-card">
+            <div class="table-header-bar">
+                <h2 style="margin:0;"><span>📋</span> Tabel Perkembangan Harga Buku &amp; Daya Beli (2025 – <span id="judulTahunAkhir">2035</span>)</h2>
+                <span style="font-size:12.5px; font-weight:700; color:var(--text-muted);">Anggaran Tetap: <span id="badgeAnggaranTetap">Rp100.000</span></span>
+            </div>
+
+            <div class="table-scroll-area">
+                <table class="inflation-table">
+                    <thead>
+                        <tr>
+                            <th>Tahun (Ke-n)</th>
+                            <th>Harga 1 Buku</th>
+                            <th>Jumlah Buku Terbeli</th>
+                            <th>Visual Daya Beli</th>
+                            <th>Sisa Uang</th>
+                            <th>Perubahan Daya Beli</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabelInflasiBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Script Global Little Universe -->
+    <script src="js/script.js"></script>
+
+    <!-- SCRIPT SIMULASI INFLASI & DAYA BELI -->
+    <script>
+        const uangDimilikiInput = document.getElementById("uangDimilikiInput");
+        const hargaAwalBukuInput = document.getElementById("hargaAwalBukuInput");
+        const inflasiInput = document.getElementById("inflasiInput");
+        const jumlahTahunInput = document.getElementById("jumlahTahunInput");
+
+        const hitungInflasiBtn = document.getElementById("hitungInflasiBtn");
+        const resetSoalBtn = document.getElementById("resetSoalBtn");
+
+        const headlineRangeLabel = document.getElementById("headlineRangeLabel");
+        const headlineDayaBeliText = document.getElementById("headlineDayaBeliText");
+        const statHargaAwal = document.getElementById("statHargaAwal");
+        const labelHargaAkhir = document.getElementById("labelHargaAkhir");
+        const statHargaAkhir = document.getElementById("statHargaAkhir");
+        const statPersenNaik = document.getElementById("statPersenNaik");
+        const economicInsightText = document.getElementById("economicInsightText");
+        const judulTahunAkhir = document.getElementById("judulTahunAkhir");
+        const badgeAnggaranTetap = document.getElementById("badgeAnggaranTetap");
+        const tabelInflasiBody = document.getElementById("tabelInflasiBody");
+
+        function formatRupiah(nilai) {
+            return "Rp" + Math.round(nilai).toLocaleString("id-ID");
+        }
+
+        function formatRupiahDesimal(nilai) {
+            return "Rp" + Number(nilai).toLocaleString("id-ID", {
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 2
+            });
+        }
+
+        function jalankanSimulasiInflasi() {
+            const tahunMulai = 2025;
+            const uangDimiliki = Math.max(0, parseFloat(uangDimilikiInput.value) || 0);
+            const hargaAwal = Math.max(1, parseFloat(hargaAwalBukuInput.value) || 1);
+            const tingkatInflasi = Math.max(0, parseFloat(inflasiInput.value) || 0);
+            const tahunKeN = Math.max(1, parseInt(jumlahTahunInput.value, 10) || 1);
+
+            let hargaBerjalan = hargaAwal;
+            const bukuAwal = Math.floor(uangDimiliki / hargaAwal);
+            let bukuTahunSebelumnya = bukuAwal;
+            let hargaAkhir = hargaAwal;
+            let bukuAkhir = bukuAwal;
+            let htmlRows = "";
+
+            // Perulangan dari tahun ke-0 (2025) hingga tahun ke-n
+            for (let t = 0; t <= tahunKeN; t++) {
+                const tahunKalender = tahunMulai + t;
+
+                if (t > 0) {
+                    hargaBerjalan = hargaBerjalan * (1 + tingkatInflasi / 100);
+                }
+
+                const jumlahBuku = Math.floor(uangDimiliki / hargaBerjalan);
+                const sisaUang = uangDimiliki - (jumlahBuku * hargaBerjalan);
+                const selisihDariAwal = jumlahBuku - bukuAwal;
+                const selisihDariTahunLalu = jumlahBuku - bukuTahunSebelumnya;
+
+                if (t === tahunKeN) {
+                    hargaAkhir = hargaBerjalan;
+                    bukuAkhir = jumlahBuku;
+                }
+
+                let labelStatus = "";
+                let classStatus = "status-stable";
+
+                if (t === 0) {
+                    labelStatus = "Tahun Dasar (2025)";
+                } else if (selisihDariTahunLalu < 0) {
+                    labelStatus = `Turun ${Math.abs(selisihDariTahunLalu)} buku dari tahun lalu (${selisihDariAwal} vs 2025)`;
+                    classStatus = "status-drop";
+                } else if (selisihDariAwal < 0) {
+                    labelStatus = `Tetap (${selisihDariAwal} buku dibanding 2025)`;
+                    classStatus = "status-drop";
+                } else {
+                    labelStatus = "Daya beli masih stabil";
+                }
+
+                const ikonBuku = jumlahBuku > 0
+                    ? "📘".repeat(Math.min(jumlahBuku, 12)) + (jumlahBuku > 12 ? ` (+${jumlahBuku - 12})` : "")
+                    : "❌ Tidak cukup";
+
+                htmlRows += `
+                    <tr>
+                        <td><span class="badge-year">${tahunKalender} (Ke-${t})</span></td>
+                        <td><strong>${formatRupiahDesimal(hargaBerjalan)}</strong></td>
+                        <td><strong>${jumlahBuku} buku</strong></td>
+                        <td class="book-icons-cell">${ikonBuku}</td>
+                        <td>${formatRupiah(sisaUang)}</td>
+                        <td><span class="status-pill ${classStatus}">${labelStatus}</span></td>
+                    </tr>
+                `;
+
+                bukuTahunSebelumnya = jumlahBuku;
+            }
+
+            const tahunAkhir = tahunMulai + tahunKeN;
+            const selisihTotalBuku = bukuAkhir - bukuAwal;
+            const persenKenaikanHarga = ((hargaAkhir - hargaAwal) / hargaAwal) * 100;
+
+            tabelInflasiBody.innerHTML = htmlRows;
+            judulTahunAkhir.textContent = tahunAkhir;
+            badgeAnggaranTetap.textContent = formatRupiah(uangDimiliki);
+
+            headlineRangeLabel.textContent = `Perubahan Daya Beli (Tahun 2025 → ${tahunAkhir}):`;
+            headlineDayaBeliText.textContent = `${bukuAwal} Buku → ${bukuAkhir} Buku (${selisihTotalBuku === 0 ? "Tetap" : selisihTotalBuku + " Buku"})`;
+
+            statHargaAwal.textContent = formatRupiah(hargaAwal);
+            labelHargaAkhir.textContent = `Harga Tahun ${tahunAkhir}`;
+            statHargaAkhir.textContent = formatRupiah(hargaAkhir);
+            statPersenNaik.textContent = `+${persenKenaikanHarga.toLocaleString("id-ID", { maximumFractionDigits: 1 })}%`;
+
+            economicInsightText.innerHTML = `
+                💡 Pada tahun <strong>2025</strong>, uang <strong>${formatRupiah(uangDimiliki)}</strong> dapat membeli <strong>${bukuAwal} buku</strong> seharga <strong>${formatRupiah(hargaAwal)}</strong>/buku. Dengan inflasi <strong>${tingkatInflasi}%/tahun</strong>, pada tahun <strong>${tahunAkhir}</strong> harga buku menjadi <strong>${formatRupiah(hargaAkhir)}</strong> sehingga hanya terbeli <strong>${bukuAkhir} buku</strong>.
+            `;
+        }
+
+        hitungInflasiBtn.addEventListener("click", jalankanSimulasiInflasi);
+
+        resetSoalBtn.addEventListener("click", () => {
+            uangDimilikiInput.value = 100000;
+            hargaAwalBukuInput.value = 13250;
+            inflasiInput.value = 5;
+            jumlahTahunInput.value = 10;
+            jalankanSimulasiInflasi();
+        });
+
+        // Jalankan otomatis saat halaman dibuka
+        jalankanSimulasiInflasi();
+    </script>
+</body>
+</html>
